@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from pathlib import Path
 
 CIDADES = ["Belo Horizonte", "Betim", "Contagem"]
 FONTE = "https://basedosdados.org/"
@@ -9,7 +10,7 @@ FONTE = "https://basedosdados.org/"
 @st.cache_data
 def carregar_dados():
 
-    df = pd.read_csv("numero_veiculos.csv")
+    df = pd.read_csv(Path(__file__).parent / "numero_veiculos.csv")
 
     df = df[df["id_municipio_nome"].isin(CIDADES)]
 
